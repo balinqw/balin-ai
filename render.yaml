@@ -1,0 +1,17 @@
+services:
+  - type: worker
+    name: balin-ai-discord-bot
+    runtime: docker
+    plan: free
+    dockerfilePath: ./discord-bot/Dockerfile
+    dockerContext: .
+    autoDeploy: true
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: TTS_VOICE
+        value: hu-HU-TamasNeural
